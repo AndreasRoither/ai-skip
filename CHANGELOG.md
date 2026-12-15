@@ -14,6 +14,7 @@
 - New switch **Also work on YouTube** in the Settings tab, on by default.
 - New permission for `www.youtube.com`: Firefox asks you to approve it when
   the add-on updates.
+- Firefox for Android now needs version 142 or newer.
 
 ## 0.9.0
 
