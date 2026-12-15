@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.10.0
 
 - YouTube support on `www.youtube.com`, using the same lists and your own
   block and allow lists:

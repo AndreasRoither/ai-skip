@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "AI Skip for YouTube Music",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Skips AI music on YouTube Music and pauses AI videos on YouTube, using YouTube's AI label, community lists and your blocklist.",
   "browser_specific_settings": {
     "gecko": {
