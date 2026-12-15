@@ -1,7 +1,17 @@
 {
   "addons": {
     "ytm-ai-skip@andreasroither.github.io": {
-      "updates": []
+      "updates": [
+        {
+          "version": "0.9.0",
+          "update_link": "https://github.com/AndreasRoither/ai-skip/releases/download/v0.9.0/ytm-ai-skip-0.9.0.xpi",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "140.0"
+            }
+          }
+        }
+      ]
     }
   }
 }
