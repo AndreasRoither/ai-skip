@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Skip for YouTube Music</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon.svg" alt="" width="28" height="28">
+    <div class="head-text">
+      <h1>AI Skip for YouTube Music</h1>
+      <p id="head-status">Skipping is on</p>
+    </div>
+    <label class="switch" title="Turn skipping on or off">
+      <input type="checkbox" id="enabled">
+      <span class="track"></span>
+    </label>
+  </header>
+
+  <nav role="tablist">
+    <button role="tab" data-tab="now" aria-selected="true">Now</button>
+    <button role="tab" data-tab="history" aria-selected="false">History</button>
+    <button role="tab" data-tab="lists" aria-selected="false">Lists</button>
+    <button role="tab" data-tab="settings" aria-selected="false">Settings</button>
+  </nav>
+
+  <main id="tab-now">
+    <section>
+      <h2>Now playing</h2>
+      <div id="now" class="card"></div>
+    </section>
+  </main>
+
+  <main id="tab-history" hidden>
+    <section>
+      <h2>Recently skipped <button id="clear-history" class="link">Clear</button></h2>
+      <ul id="history" class="card list tall"></ul>
+    </section>
+  </main>
+
+  <main id="tab-lists" hidden>
+    <section>
+      <h2>Blocked artists <span id="blocked-count" class="count"></span></h2>
+      <ul id="blocked" class="card list"></ul>
+    </section>
+    <section>
+      <h2>Always allowed <span id="allowed-count" class="count"></span></h2>
+      <ul id="allowed" class="card list"></ul>
+    </section>
+    <footer>
+      <button id="backup">Back up or restore lists</button>
+    </footer>
+  </main>
+
+  <main id="tab-settings" hidden>
+    <section>
+      <h2>YouTube</h2>
+      <div class="card options">
+        <label class="row">
+          <span>Skip tracks with YouTube's AI label</span>
+          <span class="switch small"><input type="checkbox" id="skipLabel"><span class="track"></span></span>
+        </label>
+      </div>
+    </section>
+    <section>
+      <h2>Community lists <button id="refresh" class="link">Update now</button></h2>
+      <div id="sources" class="card options"></div>
+    </section>
+    <section>
+      <h2>On the page</h2>
+      <div class="card options">
+        <label class="row">
+          <span>Hold each track until it is checked</span>
+          <span class="switch small"><input type="checkbox" id="holdStart"><span class="track"></span></span>
+        </label>
+        <label class="row">
+          <span>Jump over AI tracks in the queue</span>
+          <span class="switch small"><input type="checkbox" id="skipAhead"><span class="track"></span></span>
+        </label>
+        <label class="row">
+          <span>Mark AI tracks in playlists</span>
+          <span class="switch small"><input type="checkbox" id="markRows"><span class="track"></span></span>
+        </label>
+        <label class="row">
+          <span>Hide them instead of dimming</span>
+          <span class="switch small"><input type="checkbox" id="hideMarked"><span class="track"></span></span>
+        </label>
+        <label class="row">
+          <span>Show status dot</span>
+          <span class="switch small"><input type="checkbox" id="debugBox"><span class="track"></span></span>
+        </label>
+      </div>
+    </section>
+  </main>
+
+  <script src="../src/sources.js"></script>
+  <script src="../src/verdict.js"></script>
+  <script src="../src/store.js"></script>
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

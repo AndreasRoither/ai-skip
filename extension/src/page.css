@@ -1,0 +1,77 @@
+/* AI Skip for YouTube Music: styles added to the YouTube Music page. */
+
+/* Status dot, bottom left above the player bar. Expands on hover or click. */
+#yas-chip {
+  position: fixed;
+  left: 12px;
+  bottom: 84px;
+  z-index: 99999;
+  font: 12px/1.4 Roboto, Arial, sans-serif;
+  color: #f4f4f5;
+}
+#yas-chip .yas-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 2px solid #17171a;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.3);
+  background: #71717a;
+  cursor: pointer;
+  box-sizing: content-box;
+}
+#yas-chip[data-status="play"] .yas-dot { background: #4ade80; }
+#yas-chip[data-status="skip"] .yas-dot { background: #ff4d6a; }
+#yas-chip[data-status="paused"] .yas-dot { background: #fbbf24; }
+#yas-chip .yas-wrap {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  padding-bottom: 6px; /* bridges the gap so hover is not lost on the way up */
+}
+#yas-chip:hover .yas-wrap,
+#yas-chip.yas-pinned .yas-wrap { display: block; }
+#yas-chip .yas-panel {
+  width: max-content;
+  max-width: 380px;
+  padding: 8px 10px;
+  border: 1px solid #2f2f36;
+  border-radius: 8px;
+  background: #17171a;
+  white-space: pre-wrap;
+}
+#yas-chip .yas-copy {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #ff4d6a;
+  font: inherit;
+  cursor: pointer;
+}
+#yas-chip .yas-copy:hover { text-decoration: underline; }
+
+/* Tracks in playlists, search results, the queue and the home page that the
+   lists say are AI, or that you blocked. */
+/* The row's contents are dimmed, not the row, so the badge stays readable. */
+[data-yas-mark] { position: relative; }
+[data-yas-mark] > * { opacity: 0.38; }
+[data-yas-mark]:hover > * { opacity: 0.85; }
+[data-yas-mark]::before {
+  content: attr(data-yas-mark);
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  z-index: 3;
+  padding: 0 5px;
+  border-radius: 4px;
+  background: #ff4d6a;
+  color: #17171a;
+  font: 700 10px/16px Roboto, Arial, sans-serif;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+html[data-yas-hide] [data-yas-mark] { display: none !important; }

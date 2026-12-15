@@ -1,0 +1,15 @@
+{
+  "name": "ytm-ai-skip",
+  "private": true,
+  "description": "Firefox add-on that skips and marks AI-generated music on YouTube Music.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "lint": "npx --yes web-ext@10 lint --self-hosted --source-dir extension",
+    "build": "npx --yes web-ext@10 build --source-dir extension --artifacts-dir dist --overwrite-dest",
+    "start": "npx --yes web-ext@10 run --source-dir extension --start-url https://music.youtube.com"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.15"
+  }
+}

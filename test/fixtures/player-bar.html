@@ -1,0 +1,35 @@
+<!doctype html>
+<html>
+<head><title>YouTube Music</title></head>
+<body>
+<ytmusic-app>
+<ytmusic-app-layout>
+  <ytmusic-player-page>
+    <div class="badges"><span class="badge">AI</span></div>
+    <div class="notes"><span>No Gen AI</span></div>
+    <div class="info"><span>Generative AI tools were used</span></div>
+    <div hidden><span>Made with AI</span></div>
+    <p>This song was made with AI by a composer who wrote a long note</p>
+    <ytmusic-tab-renderer>
+      <ytmusic-player-queue>
+        <ytmusic-player-queue-item><div class="song-title">AI</div><yt-formatted-string class="byline">Someone</yt-formatted-string></ytmusic-player-queue-item>
+      </ytmusic-player-queue>
+      <ytmusic-description-shelf-renderer><p>AI</p></ytmusic-description-shelf-renderer>
+    </ytmusic-tab-renderer>
+  </ytmusic-player-page>
+  <ytmusic-player-bar repeat-mode="ALL">
+    <div class="left-controls">
+      <tp-yt-paper-icon-button class="previous-button"><button id="previous"><span class="icon"></span></button></tp-yt-paper-icon-button>
+      <tp-yt-paper-icon-button class="next-button"><button id="next"><span class="icon"></span></button></tp-yt-paper-icon-button>
+    </div>
+    <div class="middle-controls">
+      <yt-formatted-string class="title">AI</yt-formatted-string>
+      <span class="subtitle"><yt-formatted-string class="byline"><a href="channel/UCAAAAAAAAAAAAAAAAAAAAAA">Alpha</a>, <a href="https://music.youtube.com/channel/UCb1-_b1-_b1-_b1-_b1-_xy">Beta</a> • <a href="browse/MPREb_album1">Album</a> • 2024</yt-formatted-string></span>
+    </div>
+  </ytmusic-player-bar>
+  <video id="main"></video>
+  <video id="second"></video>
+</ytmusic-app-layout>
+</ytmusic-app>
+</body>
+</html>

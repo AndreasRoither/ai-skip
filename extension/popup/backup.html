@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Skip for YouTube Music: back up or restore</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="page">
+  <header>
+    <img src="../icons/icon.svg" alt="" width="28" height="28">
+    <div class="head-text">
+      <h1>AI Skip for YouTube Music</h1>
+      <p id="head-status">Back up or restore your lists</p>
+    </div>
+  </header>
+
+  <section>
+    <div class="card">
+      <h2>Back up</h2>
+      <p id="summary"></p>
+      <button id="export" class="primary">Save lists to a file</button>
+    </div>
+    <div class="card">
+      <h2>Restore</h2>
+      <p>Adds the artists from a backup file to your current lists. Nothing is removed.</p>
+      <button id="import">Choose a backup file</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div id="status" role="status"></div>
+  </section>
+
+  <script src="../src/sources.js"></script>
+  <script src="../src/verdict.js"></script>
+  <script src="../src/store.js"></script>
+  <script src="shared.js"></script>
+  <script src="backup.js"></script>
+</body>
+</html>

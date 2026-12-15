@@ -1,0 +1,70 @@
+{
+  "manifest_version": 3,
+  "name": "AI Skip for YouTube Music",
+  "version": "0.8.0",
+  "description": "Skips and marks AI-generated music on YouTube Music, using YouTube's AI label, community lists and your own blocklist.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ytm-ai-skip@andreasroither.github.io",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      },
+      "update_url": "https://raw.githubusercontent.com/AndreasRoither/ytm-ai-skip/main/updates.json"
+    }
+  },
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "permissions": [
+    "storage",
+    "alarms"
+  ],
+  "host_permissions": [
+    "https://music.youtube.com/*",
+    "https://raw.githubusercontent.com/CappyT/ammit/*",
+    "https://raw.githubusercontent.com/mankidev/aimusic-blocklist/*",
+    "https://raw.githubusercontent.com/cevvalkoala/CevvalYoutubeAIBlocklist/*",
+    "https://raw.githubusercontent.com/theSiegs/aislist-channel-ids/*"
+  ],
+  "action": {
+    "default_title": "AI Skip for YouTube Music",
+    "default_popup": "popup/popup.html",
+    "default_icon": "icons/icon.svg",
+    "default_area": "navbar"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://music.youtube.com/*"
+      ],
+      "js": [
+        "src/selectors.js",
+        "src/sources.js",
+        "src/verdict.js",
+        "src/store.js",
+        "src/page.js",
+        "src/lookahead.js",
+        "src/session.js",
+        "src/content.js"
+      ],
+      "run_at": "document_idle",
+      "css": [
+        "src/page.css"
+      ]
+    }
+  ],
+  "background": {
+    "scripts": [
+      "src/sources.js",
+      "src/verdict.js",
+      "src/store.js",
+      "src/ingest.js",
+      "src/background.js"
+    ]
+  },
+  "homepage_url": "https://github.com/AndreasRoither/ytm-ai-skip"
+}

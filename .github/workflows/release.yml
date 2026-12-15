@@ -1,0 +1,65 @@
+# Signs the add-on with Mozilla (unlisted), publishes a GitHub release with the
+# signed file, and adds the version to updates.json so installed copies update.
+# Runs when a tag like v0.8.1 is pushed. Setup is described in RELEASING.md.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency: release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check the tag matches the manifest version
+        id: version
+        run: |
+          version="$(node -p "require('./extension/manifest.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match manifest version $version" >&2
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Lint
+        run: npx --yes web-ext@10 lint --self-hosted --source-dir extension
+
+      - name: Sign with Mozilla (unlisted)
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+        run: |
+          npx --yes web-ext@10 sign --channel unlisted --source-dir extension --artifacts-dir dist
+          mv dist/*.xpi "dist/ytm-ai-skip-${{ steps.version.outputs.version }}.xpi"
+
+      - name: Publish the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "dist/ytm-ai-skip-${{ steps.version.outputs.version }}.xpi" \
+            --title "$GITHUB_REF_NAME" --generate-notes
+
+      - name: Add the version to updates.json on main
+        run: |
+          git fetch origin main
+          git checkout main
+          node scripts/add-update.mjs "${{ steps.version.outputs.version }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add updates.json
+          git commit -m "Add ${{ steps.version.outputs.version }} to updates.json"
+          git push origin main
