@@ -35,7 +35,8 @@ will not update to.
 
 The **Release** workflow then:
 
-1. checks the tag matches the manifest version and lints the add-on,
+1. checks the tag matches the manifest version, runs the tests and lints the
+   add-on,
 2. sends it to Mozilla for signing,
 3. publishes a GitHub release with the signed `.xpi`,
 4. adds the version to `updates.json` on `main`.

@@ -7,7 +7,7 @@
 // under the name ytm-ai-skip-<version>.xpi.
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const REPO = 'https://github.com/AndreasRoither/ytm-ai-skip';
+const REPO = 'https://github.com/AndreasRoither/ai-skip';
 
 const version = process.argv[2];
 if (!/^\d+\.\d+\.\d+$/.test(version || '')) {

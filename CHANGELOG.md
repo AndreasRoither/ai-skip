@@ -1,9 +1,7 @@
 # Changelog
 
-## Unreleased
+## 0.9.0
 
-- Renamed to "AI Skip for YouTube Music" so the name no longer uses YouTube's
-  mark as its own. Add-on ID, update address and backup files are unchanged.
 - The mankidev crawler list is now off by default, because its automated
   guesses can hit real artists. Installs that never touched its switch will
   have it switched off; turn it back on in the popup's Lists tab.

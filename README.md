@@ -4,7 +4,7 @@
 <div align="center">
   <img src="doc/img/readme-banner.png" alt="The AI Skip for YouTube Music icon: a skip-forward symbol on a dark tile" width="640">
 
-  <h2 align="center"><a href="https://github.com/AndreasRoither/ytm-ai-skip/releases/latest">AI Skip for YouTube Music</a></h2>
+  <h2 align="center"><a href="https://github.com/AndreasRoither/ai-skip/releases/latest">AI Skip for YouTube Music</a></h2>
 
   <p align="center">
     Firefox add-on that keeps AI-generated music out of YouTube Music.
@@ -13,7 +13,7 @@
   </p>
 
   <p align="center">
-    <a href="https://github.com/AndreasRoither/ytm-ai-skip/releases/latest"><img src="https://img.shields.io/github/v/release/AndreasRoither/ytm-ai-skip?label=release&color=green" alt="Latest release" /></a>
+    <a href="https://github.com/AndreasRoither/ai-skip/releases/latest"><img src="https://img.shields.io/github/v/release/AndreasRoither/ai-skip?label=release&color=green" alt="Latest release" /></a>
     <a href="https://www.mozilla.org/firefox/"><img src="https://img.shields.io/badge/Firefox-140+-FF7139?logo=firefoxbrowser&logoColor=white" alt="Firefox 140+" /></a>
     <a href="https://zen-browser.app/"><img src="https://img.shields.io/badge/Zen-supported-F76F53" alt="Zen supported" /></a>
     <a href="https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions"><img src="https://img.shields.io/badge/Manifest-V3-4A90D9" alt="Manifest V3" /></a>
@@ -50,7 +50,7 @@ It works in Firefox and Firefox-based browsers such as Zen.
 
 ## Want to use it?
 
-1.  Open the [latest release](https://github.com/AndreasRoither/ytm-ai-skip/releases/latest) and download the `.xpi` file.
+1.  Open the [latest release](https://github.com/AndreasRoither/ai-skip/releases/latest) and download the `.xpi` file.
 2.  In Firefox or Zen, open `about:addons`, click the gear icon, choose **Install Add-on From File** and pick the downloaded file.
 3.  Open or reload [music.youtube.com](https://music.youtube.com).
 
@@ -165,8 +165,8 @@ Pull requests that add any of these will not be merged.
 
 1.  Clone the repository:
     ```bash
-    git clone https://github.com/AndreasRoither/ytm-ai-skip.git
-    cd ytm-ai-skip
+    git clone https://github.com/AndreasRoither/ai-skip.git
+    cd ai-skip
     ```
 2.  Open `about:debugging#/runtime/this-firefox`.
 3.  Click **Load Temporary Add-on** and pick `extension/manifest.json`.

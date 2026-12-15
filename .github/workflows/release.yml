@@ -34,8 +34,13 @@ jobs:
           fi
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
+      - run: npm ci
+
+      - name: Test
+        run: npm test
+
       - name: Lint
-        run: npx --yes web-ext@10 lint --self-hosted --source-dir extension
+        run: npm run lint
 
       - name: Sign with Mozilla (unlisted)
         env:
