@@ -25,6 +25,7 @@
 
 YouTube Music has no setting to filter out AI music, so I built one.
 This add-on skips AI tracks, marks them in playlists, and lets me block or allow artists myself.
+On regular YouTube it marks AI videos, pauses them on the watch page and skips AI Shorts.
 
 It works in Firefox and Firefox-based browsers such as Zen.
 
@@ -44,6 +45,12 @@ It works in Firefox and Firefox-based browsers such as Zen.
 - **Allow And Block Lists:** Your own lists. An allowed artist is never skipped.
 - **History:** The last 30 skips with the reason, and one-click undo.
 - **Backup And Restore:** Your lists as a file.
+- **YouTube Too:** On `www.youtube.com`, with the same lists:
+  - video tiles in search results, the sidebar, channel pages and the home page get the same badge, or are hidden;
+  - an AI video on the watch page is paused behind a banner offering **Play anyway** and **Allow artist**;
+  - an AI short is skipped with YouTube's own next-short button, with the same five-skip loop guard;
+  - nothing is paused, played or skipped while an ad plays;
+  - its own switch, **Also work on YouTube**, in the popup's Settings tab.
 - **Switches For Everything:** Every source and every behaviour has its own switch in the popup.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -52,7 +59,7 @@ It works in Firefox and Firefox-based browsers such as Zen.
 
 1.  Open the [latest release](https://github.com/AndreasRoither/ai-skip/releases/latest) and download the `.xpi` file.
 2.  In Firefox or Zen, open `about:addons`, click the gear icon, choose **Install Add-on From File** and pick the downloaded file.
-3.  Open or reload [music.youtube.com](https://music.youtube.com).
+3.  Open or reload [music.youtube.com](https://music.youtube.com) or [youtube.com](https://www.youtube.com).
 
 The add-on updates itself from this repository. There is no version on addons.mozilla.org.
 
@@ -82,6 +89,8 @@ Licences and credits for the lists are in [CREDITS.md](CREDITS.md).
 - **Local Storage:** Your lists, settings and history stay in the browser.
 - **Permissions:**
   - `music.youtube.com` to read the player and queue, skip tracks and mark rows.
+  - `www.youtube.com` to read the video and its channel, mark video tiles, pause AI videos, show the banner and skip AI Shorts.
+    Updating from 0.9.0 or earlier, Firefox asks you to approve this new permission.
   - The list files of four repositories on `raw.githubusercontent.com`. No other address on that host is reachable.
   - `storage` and `alarms` to keep settings and refresh the lists daily.
 
@@ -89,10 +98,11 @@ Licences and credits for the lists are in [CREDITS.md](CREDITS.md).
 
 ## What It Will Never Do
 
-The add-on only uses controls YouTube Music already offers, in your own browser.
+The add-on only uses controls YouTube and YouTube Music already offer, in your own browser.
 To stay within YouTube's Terms of Service, it will not:
 
 - skip, mute, block or hide ads, or get around ad detection;
+- pause, play, skip or otherwise touch a video while an ad plays;
 - unlock Premium features such as background play;
 - download, record or cache audio or video;
 - like, dislike, report or flag anything on your behalf;
@@ -108,8 +118,10 @@ Pull requests that add any of these will not be merged.
   - A labeled track plays for one to three seconds before it is skipped, because the label appears after the track starts.
 - **Queue Lookahead Is Unconfirmed:** It reads data YouTube Music attaches to queue items. If that data is shaped differently than expected, lookahead does nothing and normal skipping takes over. It switches itself off after two jumps that land somewhere unexpected.
 - **Lists Miss Things And Can Be Wrong:** The curated music lists are months old. The crawler list is fresh but guesses, and can include prolific real artists.
-- **Channel Mismatch:** Some lists hold an artist's regular YouTube channel while YouTube Music links a separate music channel. Those artists are missed.
-- **Page Changes Break It:** Everything that reads or changes YouTube Music's page is in `extension/src/page.js`, with its selectors in `extension/src/selectors.js`.
+- **Channel Mismatch:** Some lists hold an artist's regular YouTube channel while YouTube Music links a separate music channel. Those artists are missed. On YouTube it is the other way round: when a list holds only an artist's music channel, videos from their regular channel are missed.
+- **YouTube Home Grid And Shorts Are Unconfirmed:** Reading tiles on the home page and pressing YouTube's next-short button have not been confirmed on the live page. If the next-short button is not found, the short is paused behind the banner instead.
+- **No AI Label On YouTube:** On `www.youtube.com` only the lists and your own block list count; YouTube's AI label is not looked for.
+- **Page Changes Break It:** Everything that reads or changes YouTube Music's page is in `extension/src/page.js`, with its selectors in `extension/src/selectors.js`. For YouTube, the same is `extension/src/yt-page.js` and `extension/src/yt-selectors.js`.
 - **Firefox Only:** It uses a Firefox-specific way to read page data.
 - **No Mobile Apps.**
 
@@ -139,8 +151,13 @@ Pull requests that add any of these will not be merged.
 │       ├── verdict.js        # Matching artists against lists; verdict wording
 │       ├── store.js          # Settings, lists and history in storage
 │       ├── selectors.js      # Every YouTube Music selector, used by page.js
+│       ├── youtube.js        # Wires YouTube's page, settings and video guard; tile marks
+│       ├── yt-page.js        # Every read and change of YouTube's page; the banner
+│       ├── video-guard.js    # Per-video checks on YouTube: pause, banner, Shorts skip, ad wait
+│       ├── yt-selectors.js   # Every YouTube selector, used by yt-page.js
 │       ├── sources.js        # The community lists and their addresses
-│       └── page.css          # Status dot and row badges on the page
+│       ├── page.css          # Status dot and row badges on the page (both sites)
+│       └── youtube.css       # The banner over a paused YouTube video
 ├── test/                     # Node tests for the modules (npm test)
 ├── scripts/
 │   └── add-update.mjs        # Adds a released version to updates.json
@@ -215,11 +232,8 @@ Signing with Mozilla and publishing a release is described in [RELEASING.md](REL
 - [ ] Confirm AI label detection on the live page
 - [ ] Confirm queue lookahead on the live page
 - [ ] Decide on defaults for new installs (status dot)
-- [ ] YouTube support (videos and Shorts)
-  - [ ] Marking and hiding on home, search and sidebar
-  - [ ] Watch page: banner, skip or pause
-  - [ ] Shorts
-- [ ] Tests in the repository
+- [ ] Confirm YouTube home grid marking on the live page
+- [ ] Confirm YouTube Shorts skipping (next-short button) on the live page
 
 ## Licence
 

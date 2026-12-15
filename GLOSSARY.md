@@ -20,6 +20,10 @@ _Avoid_: playlist, up-next list
 A track shown anywhere other than the player bar (playlist, search result, queue, home card) that can be marked before it plays.
 _Avoid_: card, list item
 
+**Video**:
+A YouTube video open on youtube.com's watch page, or a short.
+_Avoid_: clip, track (reserved for YouTube Music)
+
 ## Lists
 
 **Entry**:
@@ -89,3 +93,7 @@ _Avoid_: log, skip log
 **Status dot**:
 The add-on's small on-page indicator showing what it read and decided.
 _Avoid_: chip, overlay, debug box
+
+**Banner**:
+The add-on's notice over a paused AI video, offering to play it anyway or allow the artist.
+_Avoid_: popup, overlay, toast

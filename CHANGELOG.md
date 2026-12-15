@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+- YouTube support on `www.youtube.com`, using the same lists and your own
+  block and allow lists:
+  - AI videos get the same badge in search results, the sidebar, channel
+    pages and the home page, or are hidden ("Hide them instead of dimming").
+  - An AI video on the watch page is paused behind a banner with **Play
+    anyway** and **Allow artist**, and listed in History.
+  - AI Shorts are skipped with YouTube's own next-short button; after five
+    skips in 30 seconds the short is paused behind the banner instead.
+  - Nothing is paused, played or skipped while an ad plays.
+- New switch **Also work on YouTube** in the Settings tab, on by default.
+- New permission for `www.youtube.com`: Firefox asks you to approve it when
+  the add-on updates.
+
 ## 0.9.0
 
 - The mankidev crawler list is now off by default, because its automated

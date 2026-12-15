@@ -20,9 +20,10 @@
     return Object.freeze(value);
   };
 
-  // The ten settings and their values on a fresh install.
+  // The eleven settings and their values on a fresh install.
   const DEFAULTS = freeze({
     enabled: true,
+    youtube: true,
     debugBox: true,
     holdStart: true,
     skipAhead: true,
@@ -36,7 +37,7 @@
 
   // The popup's on/off Switches, in the order the popup shows them.
   const SWITCHES = Object.freeze([
-    'enabled', 'skipLabel', 'debugBox', 'markRows', 'hideMarked', 'holdStart', 'skipAhead',
+    'enabled', 'youtube', 'skipLabel', 'debugBox', 'markRows', 'hideMarked', 'holdStart', 'skipAhead',
   ]);
 
   const HISTORY_MAX = 30;

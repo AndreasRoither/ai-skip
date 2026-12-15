@@ -43,15 +43,15 @@ const TODAY = {
 
 test('DEFAULTS, SWITCHES and HISTORY_MAX keep today\'s values', () => {
   assert.deepEqual(plain(YAS_STORE.DEFAULTS), {
-    enabled: true, debugBox: true, holdStart: true, skipAhead: true, markRows: true,
+    enabled: true, youtube: true, debugBox: true, holdStart: true, skipAhead: true, markRows: true,
     hideMarked: false, skipLabel: true, sources: {}, blocked: [], allowed: [],
   });
   assert.deepEqual([...YAS_STORE.SWITCHES],
-    ['enabled', 'skipLabel', 'debugBox', 'markRows', 'hideMarked', 'holdStart', 'skipAhead']);
+    ['enabled', 'youtube', 'skipLabel', 'debugBox', 'markRows', 'hideMarked', 'holdStart', 'skipAhead']);
   assert.equal(YAS_STORE.HISTORY_MAX, 30);
 });
 
-test('loadSettings fills settings never stored with their defaults and returns only the ten keys', async () => {
+test('loadSettings fills settings never stored with their defaults and returns only the eleven keys', async () => {
   const { store } = setup({ enabled: false, blocked: [{ name: 'X', channelId: null }], history: [1] });
   const settings = await store.loadSettings();
   assert.deepEqual(plain(settings), {
@@ -73,7 +73,11 @@ test('loadSettings hands out copies: changing them never changes the defaults', 
 test('an install of today\'s version keeps its settings, lists, IDs, meta and history', async () => {
   const { store } = setup(TODAY);
   const settings = await store.loadSettings();
-  for (const key of Object.keys(YAS_STORE.DEFAULTS)) assert.deepEqual(plain(settings[key]), TODAY[key], key);
+  // Today's installs predate the youtube switch: it reads as on.
+  assert.equal(settings.youtube, true);
+  for (const key of Object.keys(YAS_STORE.DEFAULTS)) {
+    if (key !== 'youtube') assert.deepEqual(plain(settings[key]), TODAY[key], key);
+  }
   const ids = await store.loadListIds();
   assert.deepEqual([...ids.ammit], TODAY.ids_ammit);
   assert.deepEqual([...ids.cevval], TODAY.ids_cevval);
@@ -302,9 +306,10 @@ test('resetLists removes exactly the legacy keys, listMeta and every source\'s I
   });
   await store.resetLists();
   const left = storage.dump();
-  assert.deepEqual(Object.keys(left).sort(), [
-    ...Object.keys(YAS_STORE.DEFAULTS), 'history',
-  ].sort());
+  // Settings, lists and history that were seeded stay; nothing else does.
+  const kept = Object.keys(TODAY)
+    .filter((key) => key !== 'listMeta' && key !== 'communityIds' && !key.startsWith('ids_'));
+  assert.deepEqual(Object.keys(left).sort(), kept.sort());
   assert.deepEqual(left.blocked, TODAY.blocked);
   assert.deepEqual(left.history, TODAY.history);
 });

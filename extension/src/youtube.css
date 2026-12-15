@@ -1,0 +1,73 @@
+/* AI Skip for YouTube Music: styles added to www.youtube.com.
+   The banner over a paused AI video. Tile marks reuse page.css. */
+
+/* Centered card inside the player; above .ytp-chrome-bottom. */
+div#yas-banner.yas-banner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 70;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(420px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 14px 16px;
+  border: 1px solid #2f2f36;
+  border-radius: 12px;
+  background: #17171a;
+  color: #f4f4f5;
+  font: 14px/1.4 Roboto, Arial, sans-serif;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  pointer-events: auto;
+}
+div#yas-banner.yas-banner p.yas-banner-title {
+  margin: 0;
+  overflow: hidden;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+div#yas-banner.yas-banner p.yas-banner-reason {
+  margin: 4px 0 0;
+  color: #a1a1aa;
+  font-size: 13px;
+}
+div#yas-banner.yas-banner div.yas-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+div#yas-banner.yas-banner div.yas-banner-actions button {
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 18px;
+  font: 500 13px/1.4 Roboto, Arial, sans-serif;
+  cursor: pointer;
+}
+div#yas-banner.yas-banner button.yas-banner-play {
+  border: 1px solid #52525b;
+  background: transparent;
+  color: #f4f4f5;
+}
+div#yas-banner.yas-banner button.yas-banner-play:hover { background: #27272a; }
+div#yas-banner.yas-banner button.yas-banner-allow {
+  border: 1px solid #ff4d6a;
+  background: #ff4d6a;
+  color: #17171a;
+}
+div#yas-banner.yas-banner button.yas-banner-allow:hover { background: #ff6b83; }
+div#yas-banner.yas-banner button:focus-visible {
+  outline: 2px solid #f4f4f5;
+  outline-offset: 2px;
+}
+
+/* Small players (Shorts, narrow windows): tighter card. */
+@media (max-width: 480px) {
+  div#yas-banner.yas-banner { padding: 10px 12px; font-size: 13px; }
+  div#yas-banner.yas-banner div.yas-banner-actions { margin-top: 8px; }
+}
